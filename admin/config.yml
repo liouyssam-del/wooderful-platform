@@ -49,6 +49,11 @@ publish_mode: simple
 # 後台介面語言：繁體中文（按鈕、提示訊息都會變成中文）
 locale: "zh_Hant"
 
+# 右上角顯示網站連結，發布後可以直接點過去看
+display_url: https://wooderful-platform.pages.dev
+# 不顯示用不到的「點擊來進行預覽」
+show_preview_links: false
+
 collections:
   - name: "updates_extra"
     label: "最新動態（新增項目）"
@@ -64,10 +69,10 @@ collections:
             widget: "list"
             add_to_top: true
             label_singular: "一則動態"
-            summary: "{{fields.date_label}} - {{fields.title_zh}}"
+            summary: "{{fields.sort_date}}　{{fields.title_zh}}"
             fields:
-              - { label: "日期（用於排序）", hint: "這個日期決定顯示順序（新到舊），跟下面「日期顯示文字」是兩個獨立欄位，兩個都要填。", name: "sort_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true, required: true }
-              - { label: "日期顯示文字", hint: "例如：2026 / 08", name: "date_label", widget: "string", required: false }
+              - { label: "日期", hint: "活動當天的日期，已自動帶入今天。網站會依這個日期由新到舊排列。", name: "sort_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, default: "{{now}}", required: true }
+              - { label: "日期顯示文字", hint: "可以不填，網站會自動顯示「2026年12月」這種樣子。想寫別的（例如：2026年8月–9月）再填。", name: "date_label", widget: "string", required: false }
               - { label: "標題（中文）", name: "title_zh", widget: "string" }
               - label: "標題（英／日／德文）"
                 hint: "點一下可以展開／收合英／日／德文欄位；中文標題（必填）在上面。"
@@ -93,17 +98,18 @@ collections:
                   - { label: "日文", name: "ja", widget: "text", required: false }
                   - { label: "德文", name: "de", widget: "text", required: false }
               - label: "照片"
-                hint: "活動花絮照片，可上傳多張，單張 3MB 以內。"
+                hint: "把照片直接拖進來，或按「新增照片」一次選好幾張。大照片會自動縮小。"
                 name: "images"
                 label_singular: "照片"
+                summary: "{{fields.caption | default('（還沒寫說明）')}}"
                 widget: "list"
                 required: false
                 default: []
                 fields:
-                  - { label: "圖片", name: "src", widget: "image" }
+                  - { label: "圖片", name: "src", widget: "image", choose_url: false }
                   - { label: "圖片說明（中文）", name: "caption", widget: "string", required: false }
                   - label: "圖片說明（英／日／德文）"
-                    hint: "點箭頭展開填寫；沒填的語言會顯示中文說明。"
+                    hint: "點一下可以展開填寫；沒填的語言會顯示中文說明。"
                     name: "caption_intl"
                     widget: "object"
                     collapsed: true
@@ -124,10 +130,10 @@ collections:
             widget: "list"
             add_to_top: true
             label_singular: "一則動態"
-            summary: "{{fields.date_label}} - {{fields.title_zh}}"
+            summary: "{{fields.sort_date}}　{{fields.title_zh}}"
             fields:
-              - { label: "日期（用於排序）", hint: "這個日期決定顯示順序（新到舊），跟下面「日期顯示文字」是兩個獨立欄位，兩個都要填。", name: "sort_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true, required: true }
-              - { label: "日期顯示文字", hint: "例如：2026 / 08", name: "date_label", widget: "string", required: false }
+              - { label: "日期", hint: "活動當天的日期，已自動帶入今天。網站會依這個日期由新到舊排列。", name: "sort_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, default: "{{now}}", required: true }
+              - { label: "日期顯示文字", hint: "可以不填，網站會自動顯示「2026年12月」這種樣子。想寫別的（例如：2026年8月–9月）再填。", name: "date_label", widget: "string", required: false }
               - { label: "標題（中文）", name: "title_zh", widget: "string" }
               - label: "標題（英／日／德文）"
                 hint: "點一下可以展開／收合英／日／德文欄位；中文標題（必填）在上面。"
@@ -153,17 +159,18 @@ collections:
                   - { label: "日文", name: "ja", widget: "text", required: false }
                   - { label: "德文", name: "de", widget: "text", required: false }
               - label: "照片"
-                hint: "活動花絮照片，可上傳多張，單張 3MB 以內。"
+                hint: "把照片直接拖進來，或按「新增照片」一次選好幾張。大照片會自動縮小。"
                 name: "images"
                 label_singular: "照片"
+                summary: "{{fields.caption | default('（還沒寫說明）')}}"
                 widget: "list"
                 required: false
                 default: []
                 fields:
-                  - { label: "圖片", name: "src", widget: "image" }
+                  - { label: "圖片", name: "src", widget: "image", choose_url: false }
                   - { label: "圖片說明（中文）", name: "caption", widget: "string", required: false }
                   - label: "圖片說明（英／日／德文）"
-                    hint: "點箭頭展開填寫；沒填的語言會顯示中文說明。"
+                    hint: "點一下可以展開填寫；沒填的語言會顯示中文說明。"
                     name: "caption_intl"
                     widget: "object"
                     collapsed: true
@@ -184,10 +191,10 @@ collections:
             widget: "list"
             add_to_top: true
             label_singular: "一則動態"
-            summary: "{{fields.date_label}} - {{fields.title_zh}}"
+            summary: "{{fields.sort_date}}　{{fields.title_zh}}"
             fields:
-              - { label: "日期（用於排序）", hint: "這個日期決定顯示順序（新到舊），跟下面「日期顯示文字」是兩個獨立欄位，兩個都要填。", name: "sort_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true, required: true }
-              - { label: "日期顯示文字", hint: "例如：2026 / 08", name: "date_label", widget: "string", required: false }
+              - { label: "日期", hint: "活動當天的日期，已自動帶入今天。網站會依這個日期由新到舊排列。", name: "sort_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, default: "{{now}}", required: true }
+              - { label: "日期顯示文字", hint: "可以不填，網站會自動顯示「2026年12月」這種樣子。想寫別的（例如：2026年8月–9月）再填。", name: "date_label", widget: "string", required: false }
               - { label: "標題（中文）", name: "title_zh", widget: "string" }
               - label: "標題（英／日／德文）"
                 hint: "點一下可以展開／收合英／日／德文欄位；中文標題（必填）在上面。"
@@ -213,17 +220,18 @@ collections:
                   - { label: "日文", name: "ja", widget: "text", required: false }
                   - { label: "德文", name: "de", widget: "text", required: false }
               - label: "照片"
-                hint: "活動花絮照片，可上傳多張，單張 3MB 以內。"
+                hint: "把照片直接拖進來，或按「新增照片」一次選好幾張。大照片會自動縮小。"
                 name: "images"
                 label_singular: "照片"
+                summary: "{{fields.caption | default('（還沒寫說明）')}}"
                 widget: "list"
                 required: false
                 default: []
                 fields:
-                  - { label: "圖片", name: "src", widget: "image" }
+                  - { label: "圖片", name: "src", widget: "image", choose_url: false }
                   - { label: "圖片說明（中文）", name: "caption", widget: "string", required: false }
                   - label: "圖片說明（英／日／德文）"
-                    hint: "點箭頭展開填寫；沒填的語言會顯示中文說明。"
+                    hint: "點一下可以展開填寫；沒填的語言會顯示中文說明。"
                     name: "caption_intl"
                     widget: "object"
                     collapsed: true
@@ -244,10 +252,10 @@ collections:
             widget: "list"
             add_to_top: true
             label_singular: "一則動態"
-            summary: "{{fields.date_label}} - {{fields.title_zh}}"
+            summary: "{{fields.sort_date}}　{{fields.title_zh}}"
             fields:
-              - { label: "日期（用於排序）", hint: "這個日期決定顯示順序（新到舊），跟下面「日期顯示文字」是兩個獨立欄位，兩個都要填。", name: "sort_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true, required: true }
-              - { label: "日期顯示文字", hint: "例如：2026 / 08", name: "date_label", widget: "string", required: false }
+              - { label: "日期", hint: "活動當天的日期，已自動帶入今天。網站會依這個日期由新到舊排列。", name: "sort_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, default: "{{now}}", required: true }
+              - { label: "日期顯示文字", hint: "可以不填，網站會自動顯示「2026年12月」這種樣子。想寫別的（例如：2026年8月–9月）再填。", name: "date_label", widget: "string", required: false }
               - { label: "標題（中文）", name: "title_zh", widget: "string" }
               - label: "標題（英／日／德文）"
                 hint: "點一下可以展開／收合英／日／德文欄位；中文標題（必填）在上面。"
@@ -273,17 +281,18 @@ collections:
                   - { label: "日文", name: "ja", widget: "text", required: false }
                   - { label: "德文", name: "de", widget: "text", required: false }
               - label: "照片"
-                hint: "活動花絮照片，可上傳多張，單張 3MB 以內。"
+                hint: "把照片直接拖進來，或按「新增照片」一次選好幾張。大照片會自動縮小。"
                 name: "images"
                 label_singular: "照片"
+                summary: "{{fields.caption | default('（還沒寫說明）')}}"
                 widget: "list"
                 required: false
                 default: []
                 fields:
-                  - { label: "圖片", name: "src", widget: "image" }
+                  - { label: "圖片", name: "src", widget: "image", choose_url: false }
                   - { label: "圖片說明（中文）", name: "caption", widget: "string", required: false }
                   - label: "圖片說明（英／日／德文）"
-                    hint: "點箭頭展開填寫；沒填的語言會顯示中文說明。"
+                    hint: "點一下可以展開填寫；沒填的語言會顯示中文說明。"
                     name: "caption_intl"
                     widget: "object"
                     collapsed: true
@@ -297,22 +306,6 @@ collections:
   - name: "director_profile"
     label: "計畫主持人（頁面內容）"
     files:
-      - name: "director_honors"
-        label: "② 榮譽"
-        file: "data/director-honors.json"
-        description: "「計畫主持人」頁面的「榮譽」區塊，獨立成自己的一份清單，方便單獨新增/修改，不用捲動一整條大表單。按「發布」後等 1～2 分鐘，重新整理「計畫主持人」頁面就會看到。"
-        fields:
-          - name: "items"
-            label: "榮譽項目列表"
-            widget: "list"
-            label_singular: "一項榮譽"
-            summary: "{{fields.text_zh}}"
-            fields:
-              - { label: "內容（中文）", name: "text_zh", widget: "text" }
-              - { label: "內容（英文）", name: "text_en", widget: "text", required: false }
-              - { label: "內容（日文）", name: "text_ja", widget: "text", required: false }
-              - { label: "內容（德文）", name: "text_de", widget: "text", required: false }
-
       - name: "director_header"
         label: "① 頁首職稱"
         file: "data/director-header.json"
@@ -322,6 +315,7 @@ collections:
             hint: "建議直式或方形、人像置中、3MB 以內；不上傳的話會維持網站目前的照片不變。"
             name: "photo"
             widget: "image"
+            choose_url: false
             required: false
           - { label: "單位（中文）", hint: "例如：國立臺北教育大學｜藝術與造形設計學系（所）", name: "affiliation_zh", widget: "string" }
           - { label: "單位（英文）", name: "affiliation_en", widget: "string", required: false }
@@ -332,6 +326,23 @@ collections:
           - { label: "現職（日文）", name: "position_ja", widget: "text", required: false }
           - { label: "現職（德文）", name: "position_de", widget: "text", required: false }
 
+      - name: "director_honors"
+        label: "② 榮譽"
+        file: "data/director-honors.json"
+        description: "「計畫主持人」頁面的「榮譽」區塊，獨立成自己的一份清單，方便單獨新增/修改，不用捲動一整條大表單。按「發布」後等 1～2 分鐘，重新整理「計畫主持人」頁面就會看到。"
+        fields:
+          - name: "items"
+            label: "榮譽項目列表"
+            widget: "list"
+            add_to_top: true
+            label_singular: "一項榮譽"
+            summary: "{{fields.text_zh}}"
+            fields:
+              - { label: "內容（中文）", name: "text_zh", widget: "text" }
+              - { label: "內容（英文）", name: "text_en", widget: "text", required: false }
+              - { label: "內容（日文）", name: "text_ja", widget: "text", required: false }
+              - { label: "內容（德文）", name: "text_de", widget: "text", required: false }
+
       - name: "director_education"
         label: "③ 主要學歷"
         file: "data/director-education.json"
@@ -340,6 +351,7 @@ collections:
           - name: "rows"
             label: "學歷列表"
             widget: "list"
+            add_to_top: true
             label_singular: "一筆學歷"
             summary: "{{fields.period}}"
             fields:
@@ -367,6 +379,7 @@ collections:
           - name: "items"
             label: "國際交流列表"
             widget: "list"
+            add_to_top: true
             label_singular: "一筆交流經歷"
             summary: "{{fields.period}}"
             fields:
@@ -392,13 +405,14 @@ collections:
           - name: "items"
             label: "計畫列表"
             widget: "list"
+            add_to_top: true
             label_singular: "一筆計畫"
             summary: "{{fields.year_roc}} - {{fields.title_zh}}"
             fields:
               - label: "表格分類"
                 name: "table"
                 widget: "select"
-                required: false
+                hint: "決定放在「國科會研究計畫」還是「產學合作計畫」那張表。"
                 options:
                   - { label: "國科會研究計畫", value: "nstc" }
                   - { label: "產學合作計畫", value: "industry" }
@@ -424,6 +438,7 @@ collections:
           - name: "teaching"
             label: "【教學】列表"
             widget: "list"
+            add_to_top: true
             label_singular: "一筆教學經歷"
             summary: "{{fields.period}}"
             fields:
@@ -443,6 +458,7 @@ collections:
           - name: "design"
             label: "【設計實務】列表"
             widget: "list"
+            add_to_top: true
             label_singular: "一筆設計實務經歷"
             summary: "{{fields.period}}"
             fields:
@@ -480,6 +496,7 @@ collections:
                 hint: "每項一則，維持單一語言，這些引用文字不隨網站語言切換。"
                 name: "items"
                 widget: "list"
+                add_to_top: true
                 label_singular: "一則引用"
                 summary: "{{fields.text}}"
                 fields:
@@ -498,6 +515,7 @@ collections:
                 hint: "每項一則，這裡的英/日/德文會隨網站語言切換自動顯示；沒填的話該語言會顯示中文（或原文）。"
                 name: "items"
                 widget: "list"
+                add_to_top: true
                 label_singular: "一則引用"
                 summary: "{{fields.text}}"
                 fields:
@@ -514,6 +532,7 @@ collections:
           - name: "rows"
             label: "論文指導列表"
             widget: "list"
+            add_to_top: true
             label_singular: "一筆論文指導"
             summary: "{{fields.year}} - {{fields.title_zh}}"
             fields:
@@ -536,30 +555,28 @@ collections:
     delete: true
     format: "json"
     extension: "json"
-    slug: "{{fields.slug}}"
-    slug_collision: "reject" # 網址代稱跟別份教案重複時擋下來，不會兩份教案連到同一頁
+    # 網址代稱自動產生（lesson-年月日-時分秒），不用老師自己想英文名稱。
+    # 網站認的是檔名（見 scripts/build-lessons-index.js），所以複製教案也不會撞在一起。
+    slug: "lesson-{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    slug_collision: "reject"
     identifier_field: "title_zh"
     summary: "{{title_zh}}"
     description: "把做好的教案截圖直接上傳即可（通常 1 張就夠），不用逐欄填寫，最快上架。想逐欄填寫簡介／目標／材料／步驟的，請改到左邊「分享教案：完整教案頁」。按「發布」後約 2～3 分鐘，網站的教案列表才會更新，請稍等一下再重新整理頁面。"
     fields:
-      - label: "網址代稱"
-        hint: "英文/數字/連字號，例如 sailboat-race；不能跟其他教案重複。發布後請勿更改，否則網址會跟著變、舊連結會失效。"
-        name: "slug"
-        widget: "string"
-        pattern: ['^[a-z0-9-]+$', "只能用小寫英文字母、數字、連字號（-），不能有空格或中文"]
       - { label: "教案呈現方式", name: "type", widget: "hidden", default: "images" }
-      - { label: "日期（用於排序）", hint: "這個日期決定「分享教案」列表頁的排序（新到舊），選一天即可。", name: "sort_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true, required: true }
       - { label: "教案名稱（中文）", name: "title_zh", widget: "string" }
       - { label: "教案名稱（英文）", name: "title_en", widget: "string", required: false }
       - { label: "教案名稱（日文）", name: "title_ja", widget: "string", required: false }
       - { label: "教案名稱（德文）", name: "title_de", widget: "string", required: false }
+      - { label: "日期", hint: "已自動帶入今天。教案列表會依這個日期由新到舊排列。", name: "sort_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, default: "{{now}}", required: true }
       - label: "封面照片"
-        hint: "列表頁的圓形縮圖。建議方形、主體置中、畫面單純，3MB 以內。"
+        hint: "教案列表的圓形縮圖，建議主體在正中間、背景單純。可以直接把照片拖進來。"
         name: "cover_image"
         widget: "image"
+        choose_url: false
         required: false
       - label: "一句話簡介"
-        hint: "點箭頭展開，可填中／英／日／德文。"
+        hint: "點一下可以展開，可填中／英／日／德文。"
         name: "summary"
         widget: "object"
         collapsed: true
@@ -571,54 +588,59 @@ collections:
           - { label: "日文", name: "ja", widget: "text", required: false }
           - { label: "德文", name: "de", widget: "text", required: false }
       - label: "教案頁面圖片（中文／預設版本）"
-        hint: "依序上傳教案截圖（通常 1 張就夠），建議直式、單張 3MB 以內。第一張會當作封面。"
+        hint: "把教案圖片直接拖進來，或按「新增中文版圖片」一次選好幾張（通常 1 張就夠）。沒放封面照片時，第一張會當作封面。"
         name: "page_images"
         label_singular: "中文版圖片"
+        summary: "{{fields.caption | default('（還沒寫說明）')}}"
         widget: "list"
         required: false
         default: []
         fields:
-          - { label: "圖片", name: "src", widget: "image" }
+          - { label: "圖片", name: "src", widget: "image", choose_url: false }
           - { label: "圖片說明", name: "caption", widget: "string", required: false }
       - label: "教案頁面圖片（英文版）"
         hint: "沒上傳時，網站切到英文會自動顯示中文版。"
         name: "page_images_en"
         label_singular: "英文版圖片"
+        summary: "{{fields.caption | default('（還沒寫說明）')}}"
         widget: "list"
         required: false
         default: []
         fields:
-          - { label: "圖片", name: "src", widget: "image" }
+          - { label: "圖片", name: "src", widget: "image", choose_url: false }
           - { label: "圖片說明", name: "caption", widget: "string", required: false }
       - label: "教案頁面圖片（日文版）"
         hint: "沒上傳時，網站切到日文會自動顯示英文版或中文版。"
         name: "page_images_ja"
         label_singular: "日文版圖片"
+        summary: "{{fields.caption | default('（還沒寫說明）')}}"
         widget: "list"
         required: false
         default: []
         fields:
-          - { label: "圖片", name: "src", widget: "image" }
+          - { label: "圖片", name: "src", widget: "image", choose_url: false }
           - { label: "圖片說明", name: "caption", widget: "string", required: false }
       - label: "教案頁面圖片（德文版）"
         hint: "沒上傳時，網站切到德文會自動顯示英文版或中文版。"
         name: "page_images_de"
         label_singular: "德文版圖片"
+        summary: "{{fields.caption | default('（還沒寫說明）')}}"
         widget: "list"
         required: false
         default: []
         fields:
-          - { label: "圖片", name: "src", widget: "image" }
+          - { label: "圖片", name: "src", widget: "image", choose_url: false }
           - { label: "圖片說明", name: "caption", widget: "string", required: false }
       - label: "照片"
-        hint: "活動花絮照片，可上傳多張，單張 3MB 以內。"
+        hint: "把照片直接拖進來，或按「新增照片」一次選好幾張。大照片會自動縮小。"
         name: "images"
         label_singular: "照片"
+        summary: "{{fields.caption | default('（還沒寫說明）')}}"
         widget: "list"
         required: false
         default: []
         fields:
-          - { label: "圖片", name: "src", widget: "image" }
+          - { label: "圖片", name: "src", widget: "image", choose_url: false }
           - { label: "圖片說明", name: "caption", widget: "string", required: false }
   - name: "lessons_html"
     label: "分享教案：完整教案頁"
@@ -629,30 +651,28 @@ collections:
     delete: true
     format: "json"
     extension: "json"
-    slug: "{{fields.slug}}"
-    slug_collision: "reject" # 網址代稱跟別份教案重複時擋下來，不會兩份教案連到同一頁
+    # 網址代稱自動產生（lesson-年月日-時分秒），不用老師自己想英文名稱。
+    # 網站認的是檔名（見 scripts/build-lessons-index.js），所以複製教案也不會撞在一起。
+    slug: "lesson-{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    slug_collision: "reject"
     identifier_field: "title_zh"
     summary: "{{title_zh}}"
     description: "逐欄填寫簡介、適合年級、課程目標、材料、步驟，前台會排成完整的教案頁面。只想上傳教案截圖的，請改到左邊「分享教案：PNG 圖片頁」。按「發布」後約 2～3 分鐘，網站的教案列表才會更新，請稍等一下再重新整理頁面。"
     fields:
-      - label: "網址代稱"
-        hint: "英文/數字/連字號，例如 sailboat-race；不能跟其他教案重複。發布後請勿更改，否則網址會跟著變、舊連結會失效。"
-        name: "slug"
-        widget: "string"
-        pattern: ['^[a-z0-9-]+$', "只能用小寫英文字母、數字、連字號（-），不能有空格或中文"]
       - { label: "教案呈現方式", name: "type", widget: "hidden", default: "html" }
-      - { label: "日期（用於排序）", hint: "這個日期決定「分享教案」列表頁的排序（新到舊），選一天即可。", name: "sort_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true, required: true }
       - { label: "教案名稱（中文）", name: "title_zh", widget: "string" }
       - { label: "教案名稱（英文）", name: "title_en", widget: "string", required: false }
       - { label: "教案名稱（日文）", name: "title_ja", widget: "string", required: false }
       - { label: "教案名稱（德文）", name: "title_de", widget: "string", required: false }
+      - { label: "日期", hint: "已自動帶入今天。教案列表會依這個日期由新到舊排列。", name: "sort_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, default: "{{now}}", required: true }
       - label: "封面照片"
-        hint: "列表頁的圓形縮圖。建議方形、主體置中、畫面單純，3MB 以內。"
+        hint: "教案列表的圓形縮圖，建議主體在正中間、背景單純。可以直接把照片拖進來。"
         name: "cover_image"
         widget: "image"
+        choose_url: false
         required: false
       - label: "一句話簡介"
-        hint: "點箭頭展開，可填中／英／日／德文。"
+        hint: "點一下可以展開，可填中／英／日／德文。"
         name: "summary"
         widget: "object"
         collapsed: true
@@ -668,17 +688,18 @@ collections:
       - { label: "參與人數", name: "group_size", widget: "string", required: false }
       - { label: "教學領域", name: "subject", widget: "string", required: false }
       - label: "照片"
-        hint: "活動花絮照片，可上傳多張，單張 3MB 以內。"
+        hint: "把照片直接拖進來，或按「新增照片」一次選好幾張。大照片會自動縮小。"
         name: "images"
         label_singular: "照片"
+        summary: "{{fields.caption | default('（還沒寫說明）')}}"
         widget: "list"
         required: false
         default: []
         fields:
-          - { label: "圖片", name: "src", widget: "image" }
+          - { label: "圖片", name: "src", widget: "image", choose_url: false }
           - { label: "圖片說明", name: "caption", widget: "string", required: false }
       - label: "課程目標／理念"
-        hint: "點箭頭展開，可填中／英／日／德文。"
+        hint: "點一下可以展開，可填中／英／日／德文。"
         name: "objectives"
         widget: "object"
         collapsed: true
@@ -690,14 +711,14 @@ collections:
           - { label: "日文", name: "ja", widget: "text", required: false }
           - { label: "德文", name: "de", widget: "text", required: false }
       - label: "材料清單"
-        hint: "每一項之間用半形逗號 , 隔開，例如：木頭方塊 ×2,竹片,麻繩"
+        hint: "一行寫一項，按 Enter 換下一項。"
         name: "materials"
-        widget: "list"
+        widget: "lines"
         required: false
         default: []
       - label: "製作步驟"
-        hint: "每一步之間用半形逗號 , 隔開，例如：裁切竹片,打磨,組裝。步驟內文請改用全形逗號「，」。"
+        hint: "一行寫一步，按 Enter 換下一步。編號網站會自動加，不用自己打 1、2、3。"
         name: "steps"
-        widget: "list"
+        widget: "lines"
         required: false
         default: []

@@ -63,12 +63,9 @@ function readLessonFiles() {
       continue;
     }
 
-    if (!data.slug) {
-      // 保險：檔名本身通常就是 slug，CMS 正常存檔一定會有這個欄位，
-      // 這裡只是避免手動誤改檔案漏填時整個 build 噴掉。
-      data.slug = path.basename(file, '.json');
-      errors.push(`${file}：內容缺少 slug 欄位，已自動補上檔名當作 slug`);
-    }
+    // 網址代稱一律以檔名為準：檔名由後台自動產生、不會重複，也不會因為改內容而變動。
+    // 用後台「複製這一份」產生的教案會帶著原本的 slug，這裡會改成自己的檔名，不會兩份連到同一頁。
+    data.slug = path.basename(file, '.json');
 
     if (!data.title_zh) {
       errors.push(`${file}：缺少 title_zh（教案名稱），仍會收錄，但前台顯示可能是空的`);

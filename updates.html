@@ -500,6 +500,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (isNaN(d)) return '';
         return d.toLocaleDateString(locale, { year: 'numeric', month: 'long' });
       };
+      // 中／日文日期：「日期顯示文字」沒填時，依日期自動顯示「2026年12月」
+      const zhDateLabel = (iso) => { const m = /^(\d{4})-(\d{2})/.exec(iso || ''); return m ? `${m[1]}年${Number(m[2])}月` : ''; };
       items.sort((a, b) => new Date(b.sort_date || todayISODate()) - new Date(a.sort_date || todayISODate()));
 
       items.forEach((item) => {
@@ -532,7 +534,7 @@ document.addEventListener('DOMContentLoaded', () => {
           : '';
 
         card.innerHTML = `
-          <div class="activity-date" data-en="${wdAttr(item.date_label_en || autoDateLabel(item.sort_date, 'en-US') || item.date_label || '')}" data-ja="${wdAttr(item.date_label_ja || item.date_label || '')}" data-de="${wdAttr(item.date_label_de || autoDateLabel(item.sort_date, 'de-DE') || item.date_label || '')}">${wdText(item.date_label)}</div>
+          <div class="activity-date" data-en="${wdAttr(item.date_label_en || autoDateLabel(item.sort_date, 'en-US') || item.date_label || '')}" data-ja="${wdAttr(item.date_label_ja || item.date_label || zhDateLabel(item.sort_date))}" data-de="${wdAttr(item.date_label_de || autoDateLabel(item.sort_date, 'de-DE') || item.date_label || '')}">${wdText(item.date_label || zhDateLabel(item.sort_date))}</div>
           <h3 class="text-h3 font-serif font-bold text-wood-800 mb-2" data-en="${wdAttr(item.title_en || (item.title_intl && item.title_intl.en) || item.title_zh || '')}" data-ja="${wdAttr(item.title_ja || (item.title_intl && item.title_intl.ja) || item.title_zh || '')}" data-de="${wdAttr(item.title_de || (item.title_intl && item.title_intl.de) || item.title_zh || '')}">${wdText(item.title_zh)}</h3>
           <p class="text-sub text-stone-700 leading-relaxed mb-4 whitespace-pre-line" data-en="${wdAttr(item.desc_en || (item.desc_intl && item.desc_intl.en) || item.desc_zh || '')}" data-ja="${wdAttr(item.desc_ja || (item.desc_intl && item.desc_intl.ja) || item.desc_zh || '')}" data-de="${wdAttr(item.desc_de || (item.desc_intl && item.desc_intl.de) || item.desc_zh || '')}">${wdText(item.desc_zh)}</p>
           ${imgHtml}

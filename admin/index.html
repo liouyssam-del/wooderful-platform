@@ -208,21 +208,26 @@
     #nc-root [class*="-ControlContainer "] [class*="-ControlContainer "] { margin-top: 14px !important; }
     #nc-root [class*="-ControlContainer "] [class*="-ControlContainer "] [class*="FieldLabel"] { font-size: 13.5px !important; color: #5c4a3c !important; }
 
+    /* 用不到的「點擊來進行預覽」不顯示；右上角網址改成看得懂的「打開網站」 */
+    #nc-root [class*="PreviewButtonContainer"] { display: none !important; }
+    #nc-root a[href="https://wooderful-platform.pages.dev"] { font-size: 0 !important; }
+    #nc-root a[href="https://wooderful-platform.pages.dev"]::after { content: "打開網站 ↗"; font-size: 14px; font-weight: 500; }
+
     /* 小節標題 */
     #nc-root [class*="ControlPaneContainer"] > [class*="-ControlContainer "]:is(
-      :has(> [class*="ControlTopbar"] > label[for^="slug-field"]), :has(> [class*="ControlTopbar"] > label[for^="cover_image-field"]),
+      :has(> [class*="ControlTopbar"] > label[for^="title_zh-field"]), :has(> [class*="ControlTopbar"] > label[for^="cover_image-field"]),
       :has(> [class*="ControlTopbar"] > label[for^="page_images-field"]), :has(> [class*="ControlTopbar"] > label[for^="images-field"]),
       :has(> [class*="ControlTopbar"] > label[for^="grade-field"]), :has(> [class*="ControlTopbar"] > label[for^="objectives-field"])
     ) { margin-top: 58px !important; }
     #nc-root [class*="ControlPaneContainer"] > [class*="-ControlContainer "]:is(
-      :has(> [class*="ControlTopbar"] > label[for^="slug-field"]), :has(> [class*="ControlTopbar"] > label[for^="cover_image-field"]),
+      :has(> [class*="ControlTopbar"] > label[for^="title_zh-field"]), :has(> [class*="ControlTopbar"] > label[for^="cover_image-field"]),
       :has(> [class*="ControlTopbar"] > label[for^="page_images-field"]), :has(> [class*="ControlTopbar"] > label[for^="images-field"]),
       :has(> [class*="ControlTopbar"] > label[for^="grade-field"]), :has(> [class*="ControlTopbar"] > label[for^="objectives-field"])
     )::before {
       position: absolute; top: -34px; left: 2px; font-family: "Noto Serif TC", serif !important;
       font-size: 16px; font-weight: 700; color: #2D4920; letter-spacing: .06em;
     }
-    #nc-root [class*="ControlPaneContainer"] > [class*="-ControlContainer "]:has(> [class*="ControlTopbar"] > label[for^="slug-field"])::before        { content: "① 基本資料"; }
+    #nc-root [class*="ControlPaneContainer"] > [class*="-ControlContainer "]:has(> [class*="ControlTopbar"] > label[for^="title_zh-field"])::before        { content: "① 基本資料"; }
     #nc-root [class*="ControlPaneContainer"] > [class*="-ControlContainer "]:has(> [class*="ControlTopbar"] > label[for^="cover_image-field"])::before { content: "② 封面與簡介"; }
     #nc-root [class*="ControlPaneContainer"] > [class*="-ControlContainer "]:has(> [class*="ControlTopbar"] > label[for^="page_images-field"])::before { content: "③ 教案截圖（四種語言）"; }
     #nc-root [class*="ControlPaneContainer"] > [class*="-ControlContainer "]:has(> [class*="ControlTopbar"] > label[for^="grade-field"])::before       { content: "③ 教學資訊"; }
@@ -260,6 +265,20 @@
     #nc-root [class*="StyledListItemTopBar"] { background: transparent !important; margin: 0 -16px !important; border-bottom: 1px solid #ece6da; border-radius: 12px 12px 0 0 !important; }
     #nc-root [class*="NestedObjectLabel"] { font-size: 14px !important; color: #5c4a3c !important; padding: 10px 0 0 !important; border: none !important; background: transparent !important; }
 
+    /* 清單每一則：點標題就能打開；右邊的叉叉改成看得懂的「刪除」 */
+    #nc-root [class*="NestedObjectLabel"] { cursor: pointer !important; }
+    #nc-root [class*="NestedObjectLabel"]:hover { color: #2D4920 !important; text-decoration: underline; text-underline-offset: 4px; }
+    #nc-root [class*="TopBarContainer"]:not(:has([class*="AddButton"])) { cursor: pointer !important; }
+    #nc-root [class*="StyledListItemTopBar"] > button:last-child { width: auto !important; padding: 0 14px !important; }
+    #nc-root [class*="StyledListItemTopBar"] > button:last-child > * { display: none !important; }
+    #nc-root [class*="StyledListItemTopBar"] > button:last-child::after { content: "刪除"; font-size: 13px; font-weight: 600; color: #a8492f; }
+    /* 照片收起來時：左邊縮圖、右邊說明（縮圖由 backend-helpers.js 放入） */
+    #nc-root [class*="NestedObjectLabel"][data-wd-thumb] { position: relative; min-height: 84px; box-sizing: border-box; padding: 12px 0 0 112px !important; }
+    #nc-root [class*="NestedObjectLabel"][data-wd-thumb]::before { content: ""; position: absolute; left: 0; top: 12px; width: 98px; height: 72px; background: var(--wd-thumb) left top / contain no-repeat; }
+    /* 下拉選單裡看不見的打字框，不要套用一般輸入框的外框 */
+    #nc-root input[type="text"][role="combobox"], #nc-root input[type="text"][role="combobox"]:focus { border: none !important; padding: 0 !important; box-shadow: none !important; background: transparent !important; }
+    #nc-root [id^="react-select"][id$="-placeholder"]:empty::after { content: "請選擇"; }
+
     /* 多語收合區塊：收合時顯示已填內容 */
     #nc-root [class*="-ControlContainer "] > div > [class*="TopBarContainer"] > [class*="ExpandButtonContainer"]:not(:has(~ [class*="AddButton"])) { font-size: 13.5px !important; color: #5c4a3c !important; font-weight: 500 !important; }
     #nc-root [class*="-ControlContainer "] > div:has(> [class*="TopBarContainer"] > [class*="ExpandButtonContainer"]:not(:has(~ [class*="AddButton"]))) { background: #fbfaf6; border: 1px solid #ece6da !important; border-radius: 10px; padding: 8px 14px !important; }
@@ -287,6 +306,8 @@
   <script src="https://unpkg.com/decap-cms@3.20.0/dist/decap-cms.js"></script>
   <!-- 自訂預覽樣式：讓右側即時預覽長得接近網站實際卡片樣式 -->
   <script src="preview-templates.js"></script>
+  <!-- 後台小幫手：按鈕改成白話中文、拖拉與多選照片、自動縮圖、iPhone 照片轉檔 -->
+  <script src="backend-helpers.js"></script>
   <script>
     (function () {
       function hideSplash() {

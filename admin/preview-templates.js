@@ -4,6 +4,27 @@
 var h = window.h;
 var createClass = window.createClass;
 
+/* ── 「一行一項」的填寫框（材料清單、製作步驟用）──
+   原本要用半形逗號隔開，按 Enter 沒有反應，很容易黏成一項；改成一行一項。
+   存進資料檔的格式不變，一樣是一份清單。 */
+CMS.registerWidget('lines', createClass({
+  parse: function (t) { return t.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean); },
+  items: function (v) { return v && v.toArray ? v.toArray() : v || []; },
+  getInitialState: function () { return { text: this.items(this.props.value).join('\n') }; },
+  componentDidUpdate: function () { // 還原備份等情況：外面的內容變了，才更新填寫框
+    var now = this.items(this.props.value).join('\n');
+    if (now !== this.parse(this.state.text).join('\n')) this.setState({ text: now });
+  },
+  change: function (e) {
+    var t = e.target.value, a = this.parse(t), empty = this.props.field.get('default');
+    this.setState({ text: t });
+    this.props.onChange(empty && empty.concat ? empty.concat(a) : a);
+  },
+  render: function () {
+    return h('textarea', { id: this.props.forID, className: this.props.classNameWrapper, rows: 5, value: this.state.text, onChange: this.change, onFocus: this.props.setActiveStyle, onBlur: this.props.setInactiveStyle });
+  },
+}));
+
 /* ── 共用元件：正確解析圖片路徑（含尚未發布、還在草稿階段的新圖片）──
    後台右側「即時預覽」裡，圖片欄位存的其實只是一段路徑字串（例如
    images/updates/xxx.png），在照片還沒 Save/Publish 真正上線前，直接拿
@@ -76,7 +97,8 @@ function renderUpdateCards(items, categoryLabel, getAsset) {
     }
 
     var cards = items.toArray().map(function (item, i) {
-      var dateLabel = item.get('date_label') || '';
+      var ym = /^(\d{4})-(\d{2})/.exec(item.get('sort_date') || '');
+      var dateLabel = item.get('date_label') || (ym ? ym[1] + '年' + Number(ym[2]) + '月' : ''); // 沒填時跟網站一樣自動顯示年月
       var titleZh = item.get('title_zh') || '（尚未填寫標題）';
       var descZh = item.get('desc_zh') || '';
       var images = item.get('images'); // 圖片清單（新格式，每張可加說明）
